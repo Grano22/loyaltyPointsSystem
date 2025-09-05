@@ -22,7 +22,7 @@ class LoyaltyPointsRedemptionUseCase {
         }
 
         if (customer.balance < howManyPointsToSpend) {
-            return UseCaseResult.failure([new Error('Customer does not have enough points')]);
+            return UseCaseResult.failure([new Error('Customer does not have enough points, available: ' + customer.balance)]);
         }
 
         const newBalance = customer.balance - howManyPointsToSpend;

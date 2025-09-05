@@ -14,8 +14,7 @@ const customerRepository = new InMemoryCustomerRepository();
 
 customerRepository.add(new Customer('1', 100));
 customerRepository.add(new Customer('2', 400));
-customerRepository.add(new Customer('3', 400));
-
+customerRepository.add(new Customer('3', 0));
 
 if (typeof positionals[0] === 'undefined') {
     console.error('No command provided, please use redeem <accountId> <pointsToRedeem> or earn <accountId> <pointsToEarn>');

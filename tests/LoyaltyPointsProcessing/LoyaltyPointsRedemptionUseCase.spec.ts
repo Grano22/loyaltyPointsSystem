@@ -45,7 +45,7 @@ describe('Test loyalty points redemption', () => {
         const result = useCase.execute('1', 200);
 
         // Assert
-        expect(result.errors.map(e => e.message)).toEqual(['Customer does not have enough points']);
+        expect(result.errors.map(e => e.message)).toEqual(['Customer does not have enough points, available: 100']);
         expect(customerRepository.findById('1')!.balance).toEqual(100);
     });
 
