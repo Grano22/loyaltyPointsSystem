@@ -11,6 +11,10 @@ class LoyaltyPointsRedemptionUseCase {
     }
 
     public execute(customerId: string, howManyPointsToSpend: number): UseCaseResult<{ newBalance: Number, notices: string[] }> {
+        if (howManyPointsToSpend < 0) {
+            return UseCaseResult.failure([new Error('Cannot spend negative points')]);
+        }
+
         const customer = this.#customerRepository.findById(customerId);
 
         if (customer === null) {

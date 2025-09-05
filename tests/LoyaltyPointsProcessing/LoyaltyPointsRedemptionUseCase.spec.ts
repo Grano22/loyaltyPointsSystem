@@ -48,4 +48,17 @@ describe('Test loyalty points redemption', () => {
         expect(result.errors.map(e => e.message)).toEqual(['Customer does not have enough points']);
         expect(customerRepository.findById('1')!.balance).toEqual(100);
     });
+
+    test('User cannot redeem negative points', () => {
+        // Arrange
+        const customerRepository = withUsersFixtures(new InMemoryCustomerRepository());
+        const useCase = new LoyaltyPointsRedemptionUseCase(customerRepository);
+
+        // Act
+        const result = useCase.execute('1', -50);
+
+        // Assert
+        expect(result.errors.map(e => e.message)).toEqual(['Cannot spend negative points']);
+        expect(customerRepository.findById('1')!.balance).toEqual(100);
+    });
 });
